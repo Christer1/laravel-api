@@ -1,18 +1,19 @@
 <?php
 
+use App\Http\Controllers\API\V1\PostController;
+use App\Http\Controllers\API\V1\PromptGenerationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\API\V1\PostController;
 
-
-Route::middleware(['auth:sanctum', 'throttle:api'])->group(function() {
-
-    Route::prefix('v1')->group(function() {
-        Route::apiResource('posts', PostController::class);
-    }); 
+Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
 
     Route::get('/user', function (Request $request) {
         return $request->user();
+    });
+
+    Route::prefix('v1')->group(function () {
+        Route::apiResource('posts', PostController::class);
+        Route::apiResource('prompt-generations', PromptGenerationController::class)->only(['index', 'store']);
     });
 
 });
